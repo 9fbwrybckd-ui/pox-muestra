@@ -59,22 +59,21 @@ h1 span{display:block;color:var(--mostaza)}
 .corte{display:block;width:100%;height:clamp(46px,8vw,120px);margin-bottom:-1px}
 
 /* un dia adentro */
-#dia{position:relative;height:220svh}
-.fijo{position:sticky;top:0;height:100svh;overflow:hidden}
+.fijo{position:relative;height:76svh;min-height:430px;overflow:hidden}
 .mo{position:absolute;inset:0;opacity:0;transition:opacity .25s}.mo.on{opacity:1}
 .fijo::after{content:"";position:absolute;inset:0;background:linear-gradient(#12281fe6,#12281f00 32%,#12281f00 46%,#12281ff2 84%);pointer-events:none}
-.fijo header{position:absolute;z-index:2;top:122px;left:var(--m);right:var(--m);font-weight:600;font-size:18px}
+.fijo header{position:absolute;z-index:2;pointer-events:none;top:24px;left:var(--m);right:var(--m);font-weight:600;font-size:18px}
 .pt{position:absolute;z-index:2;left:var(--m);right:var(--m);bottom:36px;display:grid}
 .pt>div{grid-area:1/1;align-self:end;opacity:0;visibility:hidden;transform:translateY(22px);transition:opacity .35s,transform .5s var(--sale)}
 .pt>.on{opacity:1;visibility:visible;transform:none}
-.pt h2{font-size:clamp(46px,12vw,112px)}.pt p{margin:10px 0 0;font-size:19px;max-width:30ch}.pt .ir{margin-top:18px}
+.pt h2{font-size:clamp(46px,12vw,112px)}.pt p{margin:10px 0 0;font-size:19px;max-width:30ch}.pt .ir{grid-area:2/1;margin-top:18px}
 .lin{display:flex;gap:6px;margin-top:12px}.lin i{flex:1;height:5px;border-radius:3px;background:#ffffff4d;overflow:hidden}.lin i::after{content:"";display:block;height:100%;background:var(--mostaza);transform:scaleX(0);transform-origin:left;transition:transform .4s}.lin i.on::after{transform:none}
 
 /* el ascensor */
 #asc{background:var(--mostaza);color:var(--noche);padding:clamp(40px,7vw,90px) var(--m) clamp(60px,9vw,120px)}
 #asc .caja{display:grid;gap:26px}
 .cab{display:grid;gap:14px}
-.hueco{position:relative;aspect-ratio:4/4.3;border-radius:14px;overflow:hidden;background:var(--noche);box-shadow:0 0 0 10px var(--noche)}
+.hueco{position:relative;aspect-ratio:5/4;border-radius:14px;overflow:hidden;background:var(--noche);box-shadow:0 0 0 10px var(--noche)}
 .hueco img{position:absolute;inset:0}
 .hoja{position:absolute;top:0;bottom:0;width:50.2%;background:linear-gradient(100deg,#2d5946,#6f9d87 34%,#3d6b57 52%,#86b09b 78%,#2d5946);transition:transform .28s ease-in-out}
 .hoja:first-of-type{left:0;border-right:2px solid var(--noche)}.hoja:last-of-type{right:0;border-left:2px solid var(--noche)}
@@ -177,7 +176,7 @@ dialog{border:0;padding:0;color:var(--noche)}dialog::backdrop{background:#0b1a14
  .mo{left:42%}.fijo::after{background:linear-gradient(90deg,var(--noche) 42%,#12281f00 66%)}.pt{right:auto;width:44%;bottom:14vh}.pt h2{font-size:clamp(60px,7vw,112px)}.fijo header{right:auto;width:34%}
  #prop .caja{grid-template-columns:1fr 1fr;gap:60px;align-items:center}
 }
-@media(max-height:520px){.fijo header{top:84px}.pt h2{font-size:40px}.pt p{margin-top:4px}.pt .ir{margin-top:10px}.pt{bottom:14px}h1{font-size:64px}.por{min-height:135svh}}
+@media(max-height:520px){.pt h2{font-size:40px}.pt p{margin-top:4px}.pt .ir{margin-top:10px}.pt{bottom:14px}h1{font-size:64px}.por{min-height:135svh}}
 @media(prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}#puertas{display:none}.cine picture:first-child{opacity:1}.tira{width:auto;overflow-x:auto}}
 </style>
 </head>
@@ -239,10 +238,14 @@ $('#tira').innerHTML=[['living',2],['cocina',1],['dorm',3],['bano',1],['balcon',
 // un día adentro
 const M=[[0,'Llegás','La pileta del edificio, con las torres alrededor.'],[3,'Soltás la valija','Sillón azul, almohadones mostaza y la tele enfrente.'],[1,'Dormís','Cama grande y cortinas hasta el piso.']];
 $('#mos').innerHTML=M.map(m=>`<div class="mo"><img src="img/gt-708-${m[0]}.webp" alt="${m[2]}" decoding="async"></div>`).join('');
-$('.pt').innerHTML=M.map((m,i)=>`<div><h2>${m[1]}</h2><p>${m[2]}</p>${i==M.length-1?'<div class="ir"><button class="b" data-ver="gt-708">Ver departamento</button><button class="b h" data-3d="gt-708">Entrar en 3D</button></div>':''}</div>`).join('');
+$('.pt').innerHTML=M.map((m,i)=>`<div><h2>${m[1]}</h2><p>${m[2]}</p></div>`).join('')+'<p class="ir"><button class="b" data-ver="gt-708">Ver departamento</button><button class="b h" data-3d="gt-708">Entrar en 3D</button></p>';
 $('.lin').innerHTML='<i></i>'.repeat(M.length);
-let ult=-1,pide=0;
-const baja=()=>{pide=0;$('#top').classList.toggle('f',scrollY>innerHeight*.6);const r=$('#dia').getBoundingClientRect(),i=Math.max(0,Math.min(M.length-1,Math.floor(-r.top/(r.height-innerHeight)*M.length)));if(i!==ult){ult=i;for(const q of['.mo','.pt>div'])$$(q).forEach((e,j)=>e.classList.toggle('on',j===i));$$('.lin i').forEach((e,j)=>e.classList.toggle('on',j<=i))}};
+let mom=0,seve=false,pide=0;
+const muestra=i=>{mom=i;for(const q of['.mo','.pt>div'])$$(q).forEach((e,j)=>e.classList.toggle('on',j===i));$$('.lin i').forEach((e,j)=>e.classList.toggle('on',j<=i))};muestra(0);
+new IntersectionObserver(e=>{seve=e[0].isIntersecting},{threshold:.3}).observe($('#dia'));
+setInterval(()=>{if(seve&&!document.hidden&&!$('dialog[open]')&&!document.body.classList.contains('quieto')&&!matchMedia('(prefers-reduced-motion:reduce)').matches)muestra((mom+1)%M.length)},2200);
+$('#mos').onclick=()=>muestra((mom+1)%M.length);
+const baja=()=>{pide=0;$('#top').classList.toggle('f',scrollY>innerHeight*.6)};
 addEventListener('scroll',()=>{if(!pide)pide=requestAnimationFrame(baja)},{passive:true});addEventListener('resize',baja);baja();
 
 // ascensor
