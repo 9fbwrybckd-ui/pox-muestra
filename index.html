@@ -87,6 +87,33 @@ h1 span{display:block;color:var(--mostaza)}
 #asc .res{min-height:128px}#asc .res h3{font-size:30px;margin-bottom:6px}#asc .res .ir{margin-top:14px}
 #asc .res .b{background:var(--noche);color:#fff}#asc .res .b.h{background:none;color:var(--noche)}
 
+/* las puertas al entrar */
+#puertas{position:fixed;inset:0;z-index:40;pointer-events:none;overflow:hidden;animation:chau 0s 1.6s forwards}
+#puertas .hoja{animation:izq 1.05s .45s cubic-bezier(.6,0,.2,1) forwards}#puertas .hoja:last-of-type{animation-name:der}
+#puertas img{position:absolute;z-index:1;left:50%;top:44%;width:min(52vw,300px);height:auto;translate:-50% -50%;animation:apaga .25s .4s forwards}
+@keyframes izq{to{transform:translateX(-101%)}}@keyframes der{to{transform:translateX(101%)}}@keyframes apaga{to{opacity:0}}@keyframes chau{to{visibility:hidden}}
+
+/* el link en un chat */
+#chat{background:#fff;color:var(--noche);padding:clamp(40px,7vw,90px) var(--m) clamp(64px,9vw,120px)}
+#chat .caja{display:grid;gap:34px}
+.cel{width:100%;max-width:400px;justify-self:center;padding:18px 14px 22px;border-radius:26px;background:var(--menta);display:grid;gap:10px;box-shadow:0 0 0 8px var(--noche)}
+.glo{max-width:86%;padding:10px 14px;border-radius:4px 16px 16px 16px;background:#fff;font-size:16px;line-height:1.4;text-align:left}
+.glo.yo{justify-self:end;border-radius:16px 4px 16px 16px;background:#bfe6b4}
+.glo.lk{padding:5px;width:86%;display:block}.glo.lk img{height:auto;aspect-ratio:16/11;border-radius:12px}.glo.lk b,.glo.lk span{display:block;padding:8px 9px 0}.glo.lk span{padding:0 9px 6px;color:var(--verde);text-decoration:underline;overflow-wrap:anywhere}
+.cel.va .glo{animation:llega .5s both var(--sale)}.cel.va .glo:nth-child(2){animation-delay:.25s}.cel.va .glo:nth-child(3){animation-delay:.6s}.cel.va .glo:nth-child(4){animation-delay:1.2s}
+@keyframes llega{from{opacity:0;transform:translateY(16px)}}
+
+/* ficha */
+#fi{width:100vw;height:100dvh;max-width:none;max-height:none;background:var(--menta);overflow:auto;overscroll-behavior:contain}
+#fi .x{position:fixed;z-index:3;top:calc(12px + env(safe-area-inset-top));background:#fff}
+#fi .gal{position:relative}#fi .fo{border-radius:0;aspect-ratio:auto;height:62svh}
+.nu{position:absolute;right:14px;bottom:14px;padding:6px 12px;border-radius:14px;background:var(--noche);color:#fff;font-weight:600;font-size:16px}
+#fi .de{padding:24px var(--m) 40px}#fi h2{font-size:clamp(44px,12vw,84px)}#fi .de>p{margin:10px 0 16px;font-size:18px}
+#fi ul{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none;margin-bottom:22px}#fi li{padding:8px 14px;border-radius:18px;background:#fff;font-size:16px;font-weight:600}
+#fi .ir .b{flex:1 1 130px}#fi .ir .b:first-child{flex-basis:100%}.k .fo{cursor:pointer}#fi .av{margin-top:14px;min-height:26px;font-weight:600}
+.no{position:absolute;left:10px;top:10px;padding:5px 11px;border-radius:14px;background:#fff;font-weight:800;font-size:15px;pointer-events:none}
+.k .gal{position:relative;display:flex;flex-direction:column}
+
 /* recorrido */
 #tresd{position:relative;padding:clamp(60px,9vw,120px) 0;background:var(--noche)}
 #tresd .caja{padding:0 var(--m)}
@@ -145,17 +172,18 @@ dialog{border:0;padding:0;color:var(--noche)}dialog::backdrop{background:#0b1a14
 #v3 .x{position:static;flex:none;color:var(--noche)}#v3 iframe{width:100%;height:100%;border:0;background:var(--noche)}
 
 @media(min-width:900px){
- .gr{grid-template-columns:repeat(4,1fr);gap:40px 18px}.fo{aspect-ratio:3/4}.k:nth-child(3n+1) .fo,.k:last-child:nth-child(3n+2) .fo{aspect-ratio:auto;flex:1;min-height:0}.k:last-child:nth-child(3n+1) .fo,.k:last-child:nth-child(3n+2) .fo{aspect-ratio:3/2;flex:none}
+ .gr{grid-template-columns:repeat(4,1fr);gap:40px 18px}.fo{aspect-ratio:3/4}.k:nth-child(3n+1) .gal,.k:last-child:nth-child(3n+2) .gal{flex:1;min-height:0}.k:nth-child(3n+1) .fo,.k:last-child:nth-child(3n+2) .fo{aspect-ratio:auto;flex:1 1 0;min-height:0}#chat .caja{grid-template-columns:1fr 1fr;gap:70px;align-items:center}#fi[open]{display:grid;grid-template-columns:1.25fr 1fr;align-items:center}#fi .fo{height:100dvh}.k:last-child:nth-child(3n+1) .fo,.k:last-child:nth-child(3n+2) .fo{aspect-ratio:3/2;flex:none}
  .k:nth-child(3n+1) .ir{margin-top:0}.k:last-child:nth-child(3n+1){grid-column:1/-1}.k:last-child:nth-child(3n+1) .fo{aspect-ratio:21/9}.k:last-child:nth-child(3n+1) .ir{max-width:520px}
  #asc .caja{grid-template-columns:1.05fr 1fr;gap:70px;align-items:center}.hueco{aspect-ratio:1/1}
  .mo{left:42%}.fijo::after{background:linear-gradient(90deg,var(--noche) 42%,#12281f00 66%)}.pt{right:auto;width:44%;bottom:14vh}.pt h2{font-size:clamp(60px,7vw,112px)}.fijo header{right:auto;width:34%}
  #prop .caja{grid-template-columns:1fr 1fr;gap:60px;align-items:center}
 }
 @media(max-height:520px){.fijo header{top:84px}.pt h2{font-size:40px}.pt p{margin-top:4px}.pt .ir{margin-top:10px}.pt{bottom:14px}h1{font-size:64px}.por{min-height:135svh}}
-@media(prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.cine picture:first-child{opacity:1}.tira{width:auto;overflow-x:auto}}
+@media(prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}#puertas{display:none}.cine picture:first-child{opacity:1}.tira{width:auto;overflow-x:auto}}
 </style>
 </head>
 <body>
+<div id="puertas" aria-hidden="true"><img src="img/logo.png" alt=""><div class="hoja"></div><div class="hoja"></div></div>
 <div id="top"><div class="demo">Ejemplo hecho por Brandwave para POX</div>
 <div class="nav"><a href="#inicio" aria-label="POX, volver al inicio"><img src="img/logo.png" width="500" height="177" alt="POX"></a><a class="b" href="#deptos">Ver departamentos</a></div></div>
 
@@ -175,17 +203,21 @@ dialog{border:0;padding:0;color:var(--noche)}dialog::backdrop{background:#0b1a14
 <div class="tira" id="tira" aria-hidden="true"></div>
 <div class="caja"><button class="b" data-3d="">Abrir la puerta</button></div></section>
 
-<svg class="corte" style="background:var(--noche)" viewBox="0 0 1200 100" preserveAspectRatio="none" aria-hidden="true"><path fill="#d5e6d6" d="M0 100V40h90V18h40v22h70v26h54V28h22V8h42v20h22v40h90V36h60v-22h70v50h44V48h96V20l60-12v52h70V30h90v34h50V16h26V6h44v10h20v44h74V38h66v62z"/></svg>
-<section id="deptos"><div class="caja"><h2>16 departamentos en Equipetrol</h2><p class="guia">Deslizá las fotos de cada uno y elegí el tuyo.</p><div class="fil" role="group" aria-label="Filtrar por edificio"></div><div class="gr"></div></div></section>
+<section id="chat"><div class="caja"><div><h2>Un link para cada departamento</h2><p class="guia">Alguien pregunta por WhatsApp y le mandás el departamento justo. Lo abre, mira las fotos, lo recorre y pide sus fechas.</p><p class="guia">Tocá el link del chat para ver cómo se abre.</p></div>
+<div class="cel" id="cel" role="group" aria-label="Chat de ejemplo"><p class="glo">Hola, ¿tienen algo en un piso alto?</p><p class="glo yo">¡Hola! Sí, este está en el piso 24.</p><button class="glo yo lk" data-ver="gt-2405"><img src="img/gt-2405-6.webp" alt="" loading="lazy"><b>GT 2405, Green Tower</b><span>Abrir el departamento</span></button><p class="glo">¡Qué lindo! Ya lo recorrí, quiero reservar</p></div></div></section>
 
-<section class="voz"><img src="img/phantom-1c-6.webp" alt="Terraza con pileta del edificio Phantom" loading="lazy"><blockquote>«Me sentí como en casa, el lugar es muy acogedor»<cite>Roger, de La Paz. Opinión publicada en poxbol.com</cite></blockquote></section>
+<svg class="corte" style="background:#fff" viewBox="0 0 1200 100" preserveAspectRatio="none" aria-hidden="true"><path fill="#d5e6d6" d="M0 100V40h90V18h40v22h70v26h54V28h22V8h42v20h22v40h90V36h60v-22h70v50h44V48h96V20l60-12v52h70V30h90v34h50V16h26V6h44v10h20v44h74V38h66v62z"/></svg>
+<section id="deptos"><div class="caja"><h2>16 departamentos en Equipetrol</h2><p class="guia">Deslizá las fotos de cada uno y entrá al que te guste.</p><div class="fil" role="group" aria-label="Filtrar por edificio"></div><div class="gr"></div></div></section>
+
+<section class="voz"><img src="img/phantom-1c-6.webp" alt="Terraza con pileta del edificio Phantom" loading="lazy"><blockquote>«Me sentí como en casa, el lugar es muy acogedor»<cite>Roger, de La Paz. En Airbnb tienen 4,8 de promedio, según poxbol.com</cite></blockquote></section>
 
 <section id="prop"><div class="caja"><div><h2>¿Tenés un departamento en Equipetrol?</h2><p class="guia">POX lo administra por vos.</p><ul style="margin-top:20px"><li>Contrato claro y pagos puntuales cada mes</li><li>Publicación en Airbnb, Booking y canales directos</li><li>Limpieza, mantenimiento y atención a los huéspedes</li></ul><a class="b" style="margin-top:26px" id="wprop" target="_blank" rel="noopener">Ofrecer mi departamento</a></div><div class="im"><img src="img/gt-1705-6.webp" loading="lazy" alt="Living de la GT 1705"></div></div></section>
 
 <footer><img src="img/logo.png" width="500" height="177" alt="POX: descansa, disfruta, repite"><p>Equipetrol, Santa Cruz, Bolivia</p><p><a href="https://www.instagram.com/pox.bol/" target="_blank" rel="noopener">Instagram @pox.bol</a></p>
-<p>Página de ejemplo. Las fotos y los datos de los departamentos salen de poxbol.com; el recorrido 3D muestra un departamento inventado. Hecha por Brandwave, Santa Cruz.</p></footer>
+<p>Página de ejemplo. El chat es una muestra. Las fotos, los datos y las calificaciones de los departamentos salen de poxbol.com; el recorrido 3D muestra un departamento inventado. Hecha por Brandwave, Santa Cruz.</p></footer>
 
 <div id="barra"><img id="bi" alt=""><strong id="bn"></strong><button class="b" id="bf">Elegir fechas</button></div>
+<dialog id="fi" aria-labelledby="ft"><button class="x" aria-label="Cerrar" data-x>×</button><div class="gal"></div><div class="de"></div></dialog>
 <dialog id="con" aria-labelledby="ct"><button class="x" aria-label="Cerrar" data-x>×</button><form novalidate><h2 id="ct"></h2><div class="dos"><label>Llegada<input type="date" id="de" required></label><label>Salida<input type="date" id="ha" required></label></div><label>Personas<select id="pe"></select></label><p id="men"></p><p id="err" role="alert"></p><button class="b">Consultar por WhatsApp</button></form></dialog>
 <dialog id="v3" aria-label="Recorrido 3D de ejemplo"><header><span id="vt"></span><button class="x" aria-label="Cerrar" data-x>×</button></header><iframe title="Recorrido 3D de un departamento de ejemplo" allow="fullscreen; accelerometer; gyroscope"></iframe></dialog>
 
@@ -194,6 +226,10 @@ const WA='59171939894',TOUR='https://9fbwrybckd-ui.github.io/departamento-3d-mue
 // [archivo, nombre, edificio, huéspedes, baños, fotos] tal como figuran en poxbol.com/tienda (28/12/2026)
 const D=[['gt1505','GT 1505','Green Tower',3,1,[4,1,3,6,0]],['gt-708','GT 708','Green Tower',3,2,[3,1,5,2,6]],['luxe105','Luxe 105','Luxe',3,2,[3,1,4,0]],['phantom-1c','Phantom 1C','Phantom',3,1,[1,0,2,6,3]],['nanotec-506','Nanotec 506','Nanotec',3,1,[4,0,5,6]],['onix-206','Onix 206','Onix',2,1,[0,1,4,6]],['gt1201','GT 1201','Green Tower',3,2,[4,2,3,5]],['stratto308','Stratto 308','Stratto',3,1,[5,3,2,1]],['luxury-306','Luxury 306','Luxury',3,1,[4,1,6,5]],['gt-706','GT 706','Green Tower',3,2,[4,3,1,6]],['onix-105','Onix 105','Onix',2,1,[1,5,0,2]],['phantom-1d','Phantom 1D','Phantom',3,1,[2,3,0,6]],['gt-2405','GT 2405','Green Tower',3,1,[6,1,3,5]],['onix-404','Onix 404','Onix',3,1,[3,0,4,6]],['stratto-203','Stratto 203','Stratto',3,1,[1,0,3,4]],['gt-1705','GT 1705','Green Tower',3,1,[0,5,6,4]]]
  .map(([s,n,e,h,b,f])=>({s,n,e,h,b,f:f.map(i=>`img/${s}-${i}.webp`)}));
+// lo que ofrece cada uno y su nota, copiado de su ficha en poxbol.com; sin datos = su ficha no los trae claros
+const C='Cocina equipada',W='WiFi',Pi='Piscina',Ma='Se permiten mascotas',Ai='Aire acondicionado',La='Lavadora',Tr='Espacio de trabajo',Es='Estacionamiento';
+const X={'gt-706':[C,W,Pi,Ma,Ai,La,Tr],'gt-708':[C,W,Ma,Ai,La],gt1201:[C,W,Pi,Ma,La,Tr],gt1505:[C,W,Pi,Ma,Ai,La],'gt-2405':[C,W,Pi,'Sin mascotas'],luxe105:[C,W,Pi,Ma,Ai,La,Tr],'luxury-306':[C,W,Pi,Ma,Ai,La],'nanotec-506':[C,W,Pi],'onix-105':[C,W,Pi,Ma,La,Es],'onix-206':[C,W,Pi,Ma,La,Es],'onix-404':[C,W,Pi,Ma,Tr,Es],'phantom-1c':[C,W,Pi,Ma,Ai,La],'phantom-1d':[C,W,Pi,Ma,Ai,Tr],'stratto-203':[C,W,Pi,Ma,Ai,Tr],stratto308:[C,W,Pi,Ma,Tr,Es]};
+const N={'onix-206':['4,81',27],'onix-404':['4,91',74],stratto308:['4,94',36]};
 const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)],de=s=>D.find(d=>d.s===s);
 const dat=d=>`${d.e} · ${d.h} personas · 1 habitación · ${d.b} ${d.b>1?'baños':'baño'}`;
 let sel=null;
@@ -204,7 +240,7 @@ $('#tira').innerHTML=[['living',2],['cocina',1],['dorm',3],['bano',1],['balcon',
 // un día adentro
 const M=[[0,'Llegás','La pileta del edificio, con las torres alrededor.'],[3,'Soltás la valija','Sillón azul, almohadones mostaza y la tele enfrente.'],[5,'Se sientan a comer','Mesa grande de madera, al lado de la cocina.'],[2,'Preparás algo','Cocina equipada con barra para dos.'],[1,'Dormís','Cama grande y cortinas hasta el piso.']];
 $('#mos').innerHTML=M.map(m=>`<div class="mo"><img src="img/gt-708-${m[0]}.webp" alt="${m[2]}" loading="lazy"></div>`).join('');
-$('.pt').innerHTML=M.map((m,i)=>`<div><h2>${m[1]}</h2><p>${m[2]}</p>${i==4?'<div class="ir"><button class="b" data-elige="gt-708">Quiero este</button><button class="b h" data-3d="gt-708">Entrar en 3D</button></div>':''}</div>`).join('');
+$('.pt').innerHTML=M.map((m,i)=>`<div><h2>${m[1]}</h2><p>${m[2]}</p>${i==4?'<div class="ir"><button class="b" data-ver="gt-708">Ver departamento</button><button class="b h" data-3d="gt-708">Entrar en 3D</button></div>':''}</div>`).join('');
 $('.lin').innerHTML='<i></i>'.repeat(5);
 let ult=-1,pide=0;
 const baja=()=>{pide=0;$('#top').classList.toggle('f',scrollY>innerHeight*.6);const r=$('#dia').getBoundingClientRect(),i=Math.max(0,Math.min(4,Math.floor(-r.top/(r.height-innerHeight)*5)));if(i!==ult){ult=i;for(const q of['.mo','.pt>div'])$$(q).forEach((e,j)=>e.classList.toggle('on',j===i));$$('.lin i').forEach((e,j)=>e.classList.toggle('on',j<=i))}};
@@ -214,17 +250,27 @@ addEventListener('scroll',()=>{if(!pide)pide=requestAnimationFrame(baja)},{passi
 const G=['gt-706','gt-708','gt1201','gt1505','gt-1705','gt-2405'],piso=s=>Math.floor(+de(s).n.slice(3)/100);
 $('.bots').innerHTML=G.map(s=>`<button data-p="${s}">${de(s).n.slice(3)}</button>`).join('');
 let va=0;const espera=t=>new Promise(r=>setTimeout(r,t));
-const llega=s=>{const d=de(s);$('#ai').src=d.f[0];$('#ai').alt='Foto de '+d.n;$('#pn').textContent=piso(s);$('#hueco').classList.add('abierto');$('#asc .res').innerHTML=`<h3>${d.n}</h3><p>${dat(d)}</p><div class="ir"><button class="b" data-elige="${s}">Quiero este</button><button class="b h" data-3d="${s}">Entrar en 3D</button></div>`};
+const llega=s=>{const d=de(s);$('#ai').src=d.f[0];$('#ai').alt='Foto de '+d.n;$('#pn').textContent=piso(s);$('#hueco').classList.add('abierto');$('#asc .res').innerHTML=`<h3>${d.n}</h3><p>${dat(d)}</p><div class="ir"><button class="b" data-ver="${s}">Ver departamento</button><button class="b h" data-3d="${s}">Entrar en 3D</button></div>`};
 const marca=s=>$$('.bots button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===s));
 async function sube(s){const yo=++va;marca(s);new Image().src=de(s).f[0];$('#hueco').classList.remove('abierto');await espera(850);const a=piso(s);while(yo===va&&+$('#pn').textContent!==a){const n=+$('#pn').textContent;$('#pn').textContent=n+Math.sign(a-n);await espera(70)}if(yo===va)llega(s)}
 marca('gt1201');llega('gt1201');
 
 // departamentos
 const E=['Todos','Green Tower','Onix','Phantom','Stratto','Luxe','Luxury','Nanotec'];
-const pinta=e=>{$$('.fil button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===e));$('.gr').innerHTML=D.filter(d=>e==='Todos'||d.e===e).map(d=>`<article class="k${sel===d.s?' si':''}" data-s="${d.s}"><div class="fo" tabindex="0" role="group" aria-label="Fotos de ${d.n}">${d.f.map((f,i)=>`<img src="${f}" loading="lazy" alt="${d.n}, foto ${i+1}">`).join('')}</div><h3>${d.n}</h3><p>${dat(d)}</p><div class="ir"><button class="b" data-elige="${d.s}">${sel===d.s?'Elegido':'Elegir'}</button><button class="b h" data-3d="${d.s}">Ver en 3D</button></div></article>`).join('')};
+const fotos=d=>`<div class="fo" tabindex="0" role="group" aria-label="Fotos de ${d.n}">${d.f.map((f,i)=>`<img src="${f}" loading="lazy" alt="${d.n}, foto ${i+1}">`).join('')}</div>`;
+const pinta=e=>{$$('.fil button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===e));$('.gr').innerHTML=D.filter(d=>e==='Todos'||d.e===e).map(d=>`<article class="k${sel===d.s?' si':''}" data-s="${d.s}"><div class="gal">${fotos(d)}${N[d.s]?`<span class="no">★ ${N[d.s][0]}</span>`:''}</div><h3>${d.n}</h3><p>${dat(d)}</p><div class="ir"><button class="b" data-ver="${d.s}" aria-label="Ver ${d.n}">Verlo</button></div></article>`).join('')};
 $('.fil').innerHTML=E.map(e=>`<button>${e}</button>`).join('');pinta('Todos');
 
-function elige(s){sel=s;const d=de(s);document.body.classList.add('elegido');$('#bi').src=d.f[0];$('#bn').textContent=d.n;$$('.k').forEach(k=>{const y=k.dataset.s===s;k.classList.toggle('si',y);k.querySelector('.b').textContent=y?'Elegido':'Elegir'});$('#pe').innerHTML=Array.from({length:d.h},(_,i)=>`<option value="${i+1}">${i+1} ${i?'personas':'persona'}</option>`).join('');$('#ct').textContent=d.n}
+function elige(s){sel=s;const d=de(s);document.body.classList.add('elegido');$('#bi').src=d.f[0];$('#bn').textContent=d.n;$$('.k').forEach(k=>{k.classList.toggle('si',k.dataset.s===s)});$('#pe').innerHTML=Array.from({length:d.h},(_,i)=>`<option value="${i+1}">${i+1} ${i?'personas':'persona'}</option>`).join('');$('#ct').textContent=d.n}
+// ficha: cada departamento tiene su link (…#gt-2405)
+function ficha(s){const d=de(s),n=N[s];$('#fi .gal').innerHTML=fotos(d)+`<span class="nu">1 de ${d.f.length}</span>`;
+ $('#fi .de').innerHTML=`<h2 id="ft">${d.n}</h2><p>${dat(d)}${n?`<br><b>★ ${n[0]}</b> en Airbnb, ${n[1]} reseñas`:''}</p>${X[s]?`<ul>${X[s].map(x=>`<li>${x}</li>`).join('')}</ul>`:''}<div class="ir"><button class="b" data-pide="${s}">Elegir fechas</button><button class="b h" data-3d="${s}">Ver en 3D</button><button class="b h" data-manda="${s}">Compartir</button></div><p class="av" role="status"></p>`;
+ const f=$('#fi .fo');f.addEventListener('scroll',()=>{$('.nu').textContent=`${Math.round(f.scrollLeft/f.clientWidth)+1} de ${d.f.length}`},{passive:true});
+ if(!$('#fi').open)$('#fi').showModal();$('#fi').scrollTop=0}
+const mira=()=>{const s=location.hash.slice(1);if(de(s))ficha(s);else if($('#fi').open)$('#fi').close()};
+$('#fi').addEventListener('close',()=>{if(de(location.hash.slice(1)))history.replaceState(null,'',location.pathname+location.search)});
+async function manda(s){const url=location.href.split('#')[0]+'#'+s;try{if(navigator.share)await navigator.share({title:de(s).n+' · POX',url});else{await navigator.clipboard.writeText(url);$('.av').textContent='Link copiado'}}catch(e){if(e.name!=='AbortError')$('.av').textContent=url}}
+new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){$('#cel').classList.add('va');o.disconnect()}},{threshold:.1}).observe($('#cel'));
 // consulta
 const iso=d=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10),mas=(s,n)=>{const d=new Date(s+'T12:00');d.setDate(d.getDate()+n);return iso(d)},fe=s=>new Date(s+'T12:00').toLocaleDateString('es-BO',{day:'numeric',month:'long'});
 const A=$('#de'),B=$('#ha');
@@ -232,18 +278,21 @@ const noches=()=>Math.round((new Date(B.value+'T12:00')-new Date(A.value+'T12:00
 function texto(){const n=noches();if(!A.value||!B.value)return'Elegí el día de llegada y el de salida.';if(A.value<iso(new Date()))return'La llegada no puede ser un día que ya pasó.';if(!(n>0))return'La salida tiene que ser después de la llegada.';return''}
 function arma(){const e=texto(),p=+$('#pe').value;$('#men').hidden=!!e;if(!e)$('#men').textContent=`Hola POX, quiero consultar si ${de(sel).n} está libre del ${fe(A.value)} al ${fe(B.value)} (${noches()} ${noches()>1?'noches':'noche'}), para ${p} ${p>1?'personas':'persona'}.`;return e}
 A.onchange=()=>{if(A.value){B.min=mas(A.value,1);if(!B.value||B.value<=A.value)B.value=B.min}$('#err').textContent='';arma()};B.onchange=$('#pe').onchange=()=>{$('#err').textContent='';arma()};
-$('#bf').onclick=()=>{A.min=iso(new Date());$('#err').textContent='';arma();$('#con').showModal()};
+const abre=()=>{A.min=iso(new Date());$('#err').textContent='';arma();$('#con').showModal()};$('#bf').onclick=abre;
 $('#con form').onsubmit=e=>{e.preventDefault();const m=arma();$('#err').textContent=m;if(!m)open(`https://wa.me/${WA}?text=${encodeURIComponent($('#men').textContent)}`,'_blank')};
 $('#wprop').href=`https://wa.me/${WA}?text=${encodeURIComponent('Hola POX, tengo un departamento en Equipetrol y quiero saber cómo trabajan con propietarios.')}`;
 
-document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const x=b.dataset;
- if(x.elige)elige(x.elige);
+document.addEventListener('click',e=>{const f=e.target.closest('.k .fo');if(f)return void(location.hash=f.closest('.k').dataset.s);const b=e.target.closest('button');if(!b)return;const x=b.dataset;
+ if(x.ver)location.hash===`#${x.ver}`?mira():location.hash=x.ver;
+ else if(x.pide){elige(x.pide);abre()}
+ else if(x.manda)manda(x.manda);
  else if('3d'in x){$('#vt').textContent=x['3d']?`Acá iría el recorrido de ${de(x['3d']).n}. Este es de muestra.`:'Recorrido de muestra: departamento inventado';$('#v3 iframe').src=TOUR;$('#v3').showModal()}
  else if(x.p)sube(x.p);
  else if(b.closest('.fil'))pinta(b.textContent);
  else if('x'in x)b.closest('dialog').close()});
 $('#v3').addEventListener('close',()=>{$('#v3 iframe').src='about:blank'});
 $('#con').addEventListener('click',e=>{if(e.target===e.currentTarget)e.target.close()});
+addEventListener('hashchange',mira);mira();
 $('#pausa').onclick=e=>{const q=document.body.classList.toggle('quieto');e.target.setAttribute('aria-pressed',q);e.target.textContent=q?'Seguir movimiento':'Pausar movimiento'};
 </script>
 </body></html>
