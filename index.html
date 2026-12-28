@@ -59,10 +59,9 @@ h1 span{display:block;color:var(--mostaza)}
 .corte{display:block;width:100%;height:clamp(46px,8vw,120px);margin-bottom:-1px}
 
 /* un dia adentro */
-#dia{position:relative;height:460vh}
+#dia{position:relative;height:220svh}
 .fijo{position:sticky;top:0;height:100svh;overflow:hidden}
-.mo{position:absolute;inset:0;opacity:0;transition:opacity .5s}.mo.on{opacity:1}
-.mo img{transform:scale(1.1);transition:transform 2.4s var(--sale)}.mo.on img{transform:none}
+.mo{position:absolute;inset:0;opacity:0;transition:opacity .25s}.mo.on{opacity:1}
 .fijo::after{content:"";position:absolute;inset:0;background:linear-gradient(#12281fe6,#12281f00 32%,#12281f00 46%,#12281ff2 84%);pointer-events:none}
 .fijo header{position:absolute;z-index:2;top:122px;left:var(--m);right:var(--m);font-weight:600;font-size:18px}
 .pt{position:absolute;z-index:2;left:var(--m);right:var(--m);bottom:36px;display:grid}
@@ -77,7 +76,7 @@ h1 span{display:block;color:var(--mostaza)}
 .cab{display:grid;gap:14px}
 .hueco{position:relative;aspect-ratio:4/4.3;border-radius:14px;overflow:hidden;background:var(--noche);box-shadow:0 0 0 10px var(--noche)}
 .hueco img{position:absolute;inset:0}
-.hoja{position:absolute;top:0;bottom:0;width:50.2%;background:linear-gradient(100deg,#2d5946,#6f9d87 34%,#3d6b57 52%,#86b09b 78%,#2d5946);transition:transform .8s cubic-bezier(.6,0,.2,1)}
+.hoja{position:absolute;top:0;bottom:0;width:50.2%;background:linear-gradient(100deg,#2d5946,#6f9d87 34%,#3d6b57 52%,#86b09b 78%,#2d5946);transition:transform .28s ease-in-out}
 .hoja:first-of-type{left:0;border-right:2px solid var(--noche)}.hoja:last-of-type{right:0;border-left:2px solid var(--noche)}
 .abierto .hoja:first-of-type{transform:translateX(-101%)}.abierto .hoja:last-of-type{transform:translateX(101%)}
 .pis{justify-self:center;display:flex;gap:12px;align-items:center;min-width:150px;justify-content:center;padding:8px 18px;border-radius:10px;background:var(--noche);color:var(--mostaza);font-weight:800;font-size:26px;font-variant-numeric:tabular-nums}
@@ -88,9 +87,9 @@ h1 span{display:block;color:var(--mostaza)}
 #asc .res .b{background:var(--noche);color:#fff}#asc .res .b.h{background:none;color:var(--noche)}
 
 /* las puertas al entrar */
-#puertas{position:fixed;inset:0;z-index:40;pointer-events:none;overflow:hidden;animation:chau 0s 1.6s forwards}
-#puertas .hoja{animation:izq 1.05s .45s cubic-bezier(.6,0,.2,1) forwards}#puertas .hoja:last-of-type{animation-name:der}
-#puertas img{position:absolute;z-index:1;left:50%;top:44%;width:min(52vw,300px);height:auto;translate:-50% -50%;animation:apaga .25s .4s forwards}
+#puertas{position:fixed;inset:0;z-index:40;pointer-events:none;overflow:hidden;animation:chau 0s .8s forwards}
+#puertas .hoja{animation:izq .55s .2s cubic-bezier(.6,0,.2,1) forwards}#puertas .hoja:last-of-type{animation-name:der}
+#puertas img{position:absolute;z-index:1;left:50%;top:44%;width:min(52vw,300px);height:auto;translate:-50% -50%;animation:apaga .15s .15s forwards}
 @keyframes izq{to{transform:translateX(-101%)}}@keyframes der{to{transform:translateX(101%)}}@keyframes apaga{to{opacity:0}}@keyframes chau{to{visibility:hidden}}
 
 /* el link en un chat */
@@ -238,12 +237,12 @@ $('#cine').innerHTML=[0,1,2,3].map(i=>`<picture><source media="(min-width:801px)
 $('#tira').innerHTML=[['living',2],['cocina',1],['dorm',3],['bano',1],['balcon',3],['living',1]].map(([a,n])=>`<img src="img/t-${a}-${n}.webp" alt="" loading="lazy">`).join('');
 
 // un día adentro
-const M=[[0,'Llegás','La pileta del edificio, con las torres alrededor.'],[3,'Soltás la valija','Sillón azul, almohadones mostaza y la tele enfrente.'],[5,'Se sientan a comer','Mesa grande de madera, al lado de la cocina.'],[2,'Preparás algo','Cocina equipada con barra para dos.'],[1,'Dormís','Cama grande y cortinas hasta el piso.']];
-$('#mos').innerHTML=M.map(m=>`<div class="mo"><img src="img/gt-708-${m[0]}.webp" alt="${m[2]}" loading="lazy"></div>`).join('');
-$('.pt').innerHTML=M.map((m,i)=>`<div><h2>${m[1]}</h2><p>${m[2]}</p>${i==4?'<div class="ir"><button class="b" data-ver="gt-708">Ver departamento</button><button class="b h" data-3d="gt-708">Entrar en 3D</button></div>':''}</div>`).join('');
-$('.lin').innerHTML='<i></i>'.repeat(5);
+const M=[[0,'Llegás','La pileta del edificio, con las torres alrededor.'],[3,'Soltás la valija','Sillón azul, almohadones mostaza y la tele enfrente.'],[1,'Dormís','Cama grande y cortinas hasta el piso.']];
+$('#mos').innerHTML=M.map(m=>`<div class="mo"><img src="img/gt-708-${m[0]}.webp" alt="${m[2]}" decoding="async"></div>`).join('');
+$('.pt').innerHTML=M.map((m,i)=>`<div><h2>${m[1]}</h2><p>${m[2]}</p>${i==M.length-1?'<div class="ir"><button class="b" data-ver="gt-708">Ver departamento</button><button class="b h" data-3d="gt-708">Entrar en 3D</button></div>':''}</div>`).join('');
+$('.lin').innerHTML='<i></i>'.repeat(M.length);
 let ult=-1,pide=0;
-const baja=()=>{pide=0;$('#top').classList.toggle('f',scrollY>innerHeight*.6);const r=$('#dia').getBoundingClientRect(),i=Math.max(0,Math.min(4,Math.floor(-r.top/(r.height-innerHeight)*5)));if(i!==ult){ult=i;for(const q of['.mo','.pt>div'])$$(q).forEach((e,j)=>e.classList.toggle('on',j===i));$$('.lin i').forEach((e,j)=>e.classList.toggle('on',j<=i))}};
+const baja=()=>{pide=0;$('#top').classList.toggle('f',scrollY>innerHeight*.6);const r=$('#dia').getBoundingClientRect(),i=Math.max(0,Math.min(M.length-1,Math.floor(-r.top/(r.height-innerHeight)*M.length)));if(i!==ult){ult=i;for(const q of['.mo','.pt>div'])$$(q).forEach((e,j)=>e.classList.toggle('on',j===i));$$('.lin i').forEach((e,j)=>e.classList.toggle('on',j<=i))}};
 addEventListener('scroll',()=>{if(!pide)pide=requestAnimationFrame(baja)},{passive:true});addEventListener('resize',baja);baja();
 
 // ascensor
@@ -252,7 +251,7 @@ $('.bots').innerHTML=G.map(s=>`<button data-p="${s}">${de(s).n.slice(3)}</button
 let va=0;const espera=t=>new Promise(r=>setTimeout(r,t));
 const llega=s=>{const d=de(s);$('#ai').src=d.f[0];$('#ai').alt='Foto de '+d.n;$('#pn').textContent=piso(s);$('#hueco').classList.add('abierto');$('#asc .res').innerHTML=`<h3>${d.n}</h3><p>${dat(d)}</p><div class="ir"><button class="b" data-ver="${s}">Ver departamento</button><button class="b h" data-3d="${s}">Entrar en 3D</button></div>`};
 const marca=s=>$$('.bots button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===s));
-async function sube(s){const yo=++va;marca(s);new Image().src=de(s).f[0];$('#hueco').classList.remove('abierto');await espera(850);const a=piso(s);while(yo===va&&+$('#pn').textContent!==a){const n=+$('#pn').textContent;$('#pn').textContent=n+Math.sign(a-n);await espera(70)}if(yo===va)llega(s)}
+async function sube(s){const yo=++va;marca(s);const im=new Image();im.src=de(s).f[0];$('#hueco').classList.remove('abierto');await Promise.all([espera(290),Promise.race([im.decode().catch(()=>{}),espera(1500)])]);const a=piso(s);while(yo===va&&+$('#pn').textContent!==a){const n=+$('#pn').textContent;$('#pn').textContent=n+Math.sign(a-n);await espera(18)}if(yo===va)llega(s)}
 marca('gt1201');llega('gt1201');
 
 // departamentos
