@@ -265,12 +265,12 @@ $('.fil').innerHTML=E.map(e=>`<button>${e}</button>`).join('');pinta('Todos');
 
 function elige(s){sel=s;const d=de(s);document.body.classList.add('elegido');$('#bi').src=d.f[0];$('#bn').textContent=d.n;$$('.k').forEach(k=>{k.classList.toggle('si',k.dataset.s===s)});$('#pe').innerHTML=Array.from({length:d.h},(_,i)=>`<option value="${i+1}">${i+1} ${i?'personas':'persona'}</option>`).join('');$('#ct').textContent=d.n}
 // ficha: cada departamento tiene su link (…#gt-2405)
-function ficha(s){const d=de(s),n=N[s];$('#fi .gal').innerHTML=fotos(d)+`<span class="nu">1 de ${d.f.length}</span>`;
+function ficha(s){const d=de(s),n=N[s];$('#fi').dataset.s=s;$('#fi .gal').innerHTML=fotos(d)+`<span class="nu">1 de ${d.f.length}</span>`;
  $('#fi .de').innerHTML=`<h2 id="ft">${d.n}</h2><p>${dat(d)}${n?`<br><b>★ ${n[0]}</b> en Airbnb, ${n[1]} reseñas`:''}</p>${X[s]?`<ul>${X[s].map(x=>`<li>${x}</li>`).join('')}</ul>`:''}<div class="ir"><button class="b" data-pide="${s}">Elegir fechas</button><button class="b h" data-3d="${s}">Ver en 3D</button><button class="b h" data-manda="${s}">Compartir</button></div><p class="av" role="status"></p>`;
  const f=$('#fi .fo');f.addEventListener('scroll',()=>{$('.nu').textContent=`${Math.round(f.scrollLeft/f.clientWidth)+1} de ${d.f.length}`},{passive:true});
  if(!$('#fi').open)$('#fi').showModal();$('#fi').scrollTop=0}
 const mira=()=>{const s=location.hash.slice(1);if(de(s))ficha(s);else if($('#fi').open)$('#fi').close()};
-$('#fi').addEventListener('close',()=>{if(de(location.hash.slice(1)))history.replaceState(null,'',location.pathname+location.search)});
+$('#fi').addEventListener('close',()=>{if(location.hash.slice(1)===$('#fi').dataset.s)history.replaceState(null,'',location.pathname+location.search)});
 async function manda(s){const url=location.href.split('#')[0]+'#'+s;try{if(navigator.share)await navigator.share({title:de(s).n+' · POX',url});else{await navigator.clipboard.writeText(url);$('.av').textContent='Link copiado'}}catch(e){if(e.name!=='AbortError')$('.av').textContent=url}}
 new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){$('#cel').classList.add('va');o.disconnect()}},{threshold:.1}).observe($('#cel'));
 // consulta
